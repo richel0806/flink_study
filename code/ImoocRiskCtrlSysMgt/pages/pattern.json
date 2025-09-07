@@ -1,0 +1,137 @@
+{
+  "type": "page",
+  "body": {
+    "type": "form",
+    "title": "",
+    "mode": "horizontal",
+    "body": [
+      
+      {
+        "type": "select",
+        "name": "gp_id",
+        "label": "Groovy 模板 id",
+        "required": true,
+        "value": "GP_Circulate",
+        "options": [
+          {
+            "label": "GP_Circulate",
+            "value": "GP_Circulate"
+          },
+          {
+            "label": "GP_CirculateWithConsecutive",
+            "value": "GP_CirculateWithConsecutive"
+          },
+          {
+            "label": "GP_CompositeBy2",
+            "value": "GP_CompositeBy2"
+          },
+          {
+            "label": "GP_CompositeBy2WithConsecutive",
+            "value": "GP_CompositeBy2WithConsecutive"
+          },
+          {
+            "label": "GP_CompositeBy3WithConsecutive",
+            "value": "GP_CompositeBy3WithConsecutive"
+          }
+        ]
+      },
+      {
+        "type": "input-text",
+        "name": "gp_arg_exp",
+        "label": "模板变量 __START__",
+        "required": true,
+        "placeholder": "start"   
+      },
+      {
+        "type": "input-text",
+        "name": "gp_arg_exp",
+        "label": "模板变量 __SECOND__",
+        "required": true,
+        "placeholder": "second"   
+      },
+      {
+        "type": "input-text",
+        "name": "gp_arg_exp",
+        "label": "模板变量 __THIRD__",
+        "required": true,
+        "placeholder": "third"   
+      },
+      {
+        "type": "input-text",
+        "name": "gp_arg_exp",
+        "label": "模板变量 __TIMES__",
+        "required": true,
+        "placeholder": "3"   
+      },
+      {
+        "type": "select",
+        "name": "gp_arg_fields",
+        "label": "模板变量 __START_FIELD__",
+        "required": true,
+        "value": "event_name",
+        "options": [
+          {
+            "label": "user_id_int",
+            "value": "user_id_int"
+          },
+          {
+            "label": "event_time",
+            "value": "event_time"
+          },
+          {
+            "label": "profile_grade",
+            "value": "profile_grade"
+          },
+          {
+            "label": "device_area",
+            "value": "device_area"
+          },
+          {
+            "label": "device_ip",
+            "value": "device_ip"
+          },
+          {
+            "label": "product_id",
+            "value": "product_id"
+          },
+          {
+            "label": "product_price",
+            "value": "product_price"
+          },
+          {
+            "label": "device_city",
+            "value": "device_city"
+          },
+          {
+            "label": "event_type",
+            "value": "event_type"
+          },
+          {
+            "label": "event_name",
+            "value": "event_name"
+          },
+          {
+            "label": "product_category",
+            "value": "product_category"
+          }
+        ]
+      },
+      {
+        "type": "input-text",
+        "name": "gp_arg_exp",
+        "label": "模板变量 __START_EXP__",
+        "required": true,
+        "placeholder": "__FIELD__='login_fail'"   
+      },
+      {
+        "type": "input-text",
+        "name": "gp_arg_within",
+        "label": "模板变量 __WITHIN__",
+        "required": true,
+        "placeholder": "5"   
+      }
+   
+     
+    ]
+  }
+}

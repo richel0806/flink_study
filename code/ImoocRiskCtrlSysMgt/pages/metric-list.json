@@ -1,0 +1,152 @@
+{
+  "type": "page",
+  "body": {
+    
+        "type": "crud",
+        
+        "data": {
+          "rows": [
+            {
+              "code": "用户在最近3天内修改用户信息次数",
+              "main_dim": "event_name::user_profile_modify",
+              "keyby": "user_id_int",
+              "filter": "event_name::user_profile_modify",
+              "time_range": "3day",
+              "size": "86400 (24h)",
+              "step": "3600 (1h)",
+              "agg": "总数 (count)"
+            },
+            {
+              "code": "用户在最近3天内除了修改用户信息和登录的行为事件数量",
+              "main_dim": "event_name::",
+              "keyby": "user_id_int",
+              "filter": "event_name::user_profile_modify,event_name::login_success*|*!(1&&2)",
+              "time_range": "3day",
+              "size": "86400 (24h)",
+              "step": "3600 (1h)",
+              "agg": "总数 (count)"
+            },
+            {
+              "code": "券领取的用户在最近10天登录次数",
+              "main_dim": "event_name::login_success",
+              "keyby": "user_id_int",
+              "filter": "event_name::coupon_receive",
+              "time_range": "10day",
+              "size": "86400 (24h)",
+              "step": "3600 (1h)",
+              "agg": "总数 (count)"
+            },
+            {
+              "code": "券使用的用户使用常用IP下单的频率",
+              "main_dim": "event_context:device:ip",
+              "keyby": "user_id_int",
+              "filter": "event_name::coupon_use",
+              "time_range": "0",
+              "size": "0",
+              "step": "0",
+              "agg": "占比 (rate)"
+            },
+            {
+              "code": "用户券领取的数量",
+              "main_dim": "event_name::coupons_receive",
+              "keyby": "user_id_int",
+              "filter": "event_name::coupons_receive",
+              "time_range": "0",
+              "size": "0",
+              "step": "0",
+              "agg": "总数 (count)"
+            },
+            {
+              "code": "券领取的用户在最近1个月的IP更换频率",
+              "main_dim": "device_ip::",
+              "keyby": "user_id_int,",
+              "filter": "event_name::coupons_receive",
+              "time_range": "30day",
+              "size": "86400 (24h)",
+              "step": "3600 (1h)",
+              "agg": "占比 (rate)"
+            },
+            {
+              "code": "使用优惠券用户复购商品占比",
+              "main_dim": "event_name::pay",
+              "keyby": "user_id_int, product_id",
+              "filter": "event_name::pay,event_name::coupons_use*|*1&&2",
+              "time_range": "0",
+              "size": "0",
+              "step": "0",
+              "agg": "占比 (rate)"
+            },
+            {
+              "code": "使用优惠券的用户购买商品类别数量",
+              "main_dim": "event_name::",
+              "keyby": "user_id_int, product_category",
+              "filter": "event_name::pay,event_name::coupons_use*|*1&&2",
+              "time_range": "0",
+              "size": "0",
+              "step": "0",
+              "agg": "总数 (count)"
+            },
+            {
+              "code": "使用优惠券的用户购买的商品价格区间占比",
+              "main_dim": "product_price::",
+              "keyby": "user_id_int, product_price",
+              "filter": "event_name::pay,event_name::coupons_use*|*1&&2",
+              "time_range": "0",
+              "size": "0",
+              "step": "0",
+              "agg": "占比 (rate)"
+            },
+
+            {
+              "code": "使用优惠券的用户商品交易的时间间隔",
+              "main_dim": "event_time::",
+              "keyby": "user_id_int",
+              "filter": "event_name::pay,event_name::coupons_use*|*1&&2",
+              "time_range": "0",
+              "size": "0",
+              "step": "0",
+              "agg": "绝对值 (abs)"
+            }
+               
+          ]
+        },
+        "source": "$rows",
+        "columnsTogglable": false,
+        "rowClassNameExpr": "<%= data.id == 1 ? 'bg-green-100' : '' %>",
+        "columns": [
+          
+          {
+            "name": "code",
+            "label": "离线指标"
+          },
+          {
+            "name": "main_dim",
+            "label": "主维度 (聚合计算字段)"
+          },
+          {
+            "name": "keyby",
+            "label": "Flink分组 (,隔开)"
+          },
+          {
+            "name": "filter",
+            "label": "Flink筛选 (数量|字段::值)"
+          },
+          {
+            "name": "time_range",
+            "label": "时间长度(s)"
+          },
+          {
+            "name": "size",
+            "label": "窗口大小(s)"
+          },
+          {
+            "name": "step",
+            "label": "窗口步长(s)"
+          },
+          {
+            "name": "agg",
+            "label": "聚合计算"
+          }
+        ]
+      }
+}

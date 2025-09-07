@@ -1,0 +1,116 @@
+{
+    "type": "page",
+    "body": [
+                      
+      {
+        
+        "type": "crud",
+        "title": "",
+        "data": {
+          "rows" : [
+            {
+              "type": "统计规则",
+              "name": "同一地区的IP在最近3小时内注册账号数超过50次",
+              "is_groovy": "Flink-Cep",
+              "expression": "MetricRedis(register)>50"
+            },
+            {
+              "type": "统计规则",
+              "name": "账号在最近3分钟内登录次数超过5次",
+              "is_groovy": "Flink-Cep",
+              "expression": "MetricRedis(login)>5"
+            },
+            {
+              "type": "统计规则",
+              "name": "账号在最近15分钟内IP更换次数超过3次",
+              "is_groovy": "Flink-Cep",
+              "expression": "MetricRedis(login)>5"
+            },
+            {
+              "type": "行为规则",
+              "name": "用户在最近3天内修改过手机号码且其他非登录的行为事件数量少于3",
+              "is_groovy": "Flink DataStream Api",
+              "expression": "MetricRedis(profile)>1&&MetricRedis(seq)<3"
+            },
+            {
+              "type": "统计规则",
+              "name": "券领取的用户在最近10天无登录且促销活动有登录",
+              "is_groovy": "Flink DataStream Api",
+              "expression": "MetricRedis(profile)>1&&MetricRedis(seq)<3"
+            },
+            {
+              "type": "静态规则",
+              "name": "券使用的用户没有使用常用IP下单",
+              "is_groovy": "Flink DataStream Api",
+              "expression": "MetricRedis(profile)>1&&MetricRedis(seq)<3"
+            },
+            {
+              "type": "统计规则",
+              "name": "账号券领取的数量超过50张",
+              "is_groovy": "Flink DataStream Api",
+              "expression": "MetricRedis(profile)>1&&MetricRedis(seq)<3"
+            },
+            {
+              "type": "统计规则",
+              "name": "券领取的用户在最近1个月的IP更换次数超过5次",
+              "is_groovy": "Flink DataStream Api",
+              "expression": "MetricRedis(profile)>1&&MetricRedis(seq)<3"
+            },
+            {
+              "type": "关联规则",
+              "name": "券使用的用户的行为路径是'登录-领券-下单'",
+              "is_groovy": "Flink-Cep",
+              "expression": "MetricRedis(profile)>1&&MetricRedis(seq)<3"
+            },
+            {
+              "type": "统计规则",
+              "name": "使用优惠券购买商品类目数量小于3或者80%商品价格低于20元且90%商品复购次数低于2次",
+              "is_groovy": "Flink DataStream Api",
+              "expression": "MetricRedis(profile)>1&&MetricRedis(seq)<3"
+            },
+            {
+              "type": "统计规则",
+              "name": "使用优惠券进行商品交易平均时间间隔低于15分钟",
+              "is_groovy": "Flink DataStream Api",
+              "expression": "MetricRedis(profile)>1&&MetricRedis(seq)<3"
+            },
+            {
+              "type": "统计规则",
+              "name": "使用优惠券的账户注册时间少于15分钟",
+              "is_groovy": "Flink-Cep",
+              "expression": "MetricRedis(profile)>1&&MetricRedis(seq)<3"
+            },
+            {
+              "type": "行为规则",
+              "name": "券使用的用户账号等级为L2以上的用户各行为之间时间间隔平均少于3分钟或者浏览行为停留平均时间少于3分钟",
+              "is_groovy": "Flink-Cep",
+              "expression": "MetricRedis(profile)>1&&MetricRedis(seq)<3"
+            }
+           
+          ]
+        },
+        "source": "$rows",
+        "columnsTogglable": false,
+        "rowClassNameExpr": "<%= data.id == 1 ? 'bg-green-100' : '' %>",
+
+        "columns": [
+          {
+            "name": "type",
+            "label": "规则类型"
+          },
+          {
+            "name": "name",
+            "label": "规则名称"
+          },
+          {
+            "name": "is_groovy",
+            "label": "风控判断 Api"
+          },
+          {
+            "name": "expression",
+            "label": "条件表达式"
+          }
+        ]
+      }
+    ]
+  }

@@ -1,0 +1,2 @@
+use imooc;
+show tables;

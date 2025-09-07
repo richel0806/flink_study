@@ -1,0 +1,69 @@
+{
+    "type": "page",
+    "body": [
+                      
+      {
+        
+        "type": "crud",
+        "title": "",
+        "data": {
+          "rows" : [
+            {
+              "id": 1,
+              "groovy_name": "循环模式Pattern模板",
+              "type": "cep",
+              "path": "src/main/groovy/scripts/cep/Circulate.groovy"
+            },
+            {
+              "id": 2,
+              "groovy_name": "循环模式检测严格连续事件Pattern模板",
+              "type": "cep",
+              "path": "src/main/groovy/scripts/cep/CirculateWithConsecutive.groovy"
+            },
+            {
+              "id": 3,
+              "groovy_name": "组合模式（2个模式）检测连续事件Pattern模板",
+              "type": "cep",
+              "path": "src/main/groovy/scripts/cep/CompositeBy2.groovy"
+            },
+            {
+              "id": 4,
+              "groovy_name": "组合模式（2个模式）检测严格连续事件Pattern模板",
+              "type": "cep",
+              "path": "src/main/groovy/scripts/cep/CompositeBy2WithConsecutive.groovy"
+            },
+            {
+              "id": 5,
+              "groovy_name": "组合模式（3个模式）检测严格连续事件Pattern模板",
+              "type": "cep",
+              "path": "src/main/groovy/scripts/cep/CompositeBy3WithConsecutive.groovy"
+            }
+            
+          ]
+        },
+        "source": "$rows",
+        "columnsTogglable": false,
+        "rowClassNameExpr": "<%= data.id == 1 ? 'bg-green-100' : '' %>",
+
+        "columns": [
+          {
+            "name": "id",
+            "label": "序号"
+          },
+          {
+            "name": "groovy_name",
+            "label": "模板名称"
+          },
+          {
+            "name": "type",
+            "label": "模板分类"
+          },
+          {
+            "name": "path",
+            "label": "模板路径"
+          }        
+        
+        ]
+      }
+    ]
+  }

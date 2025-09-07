@@ -1,0 +1,88 @@
+{
+    "type": "page",
+    "body": [
+                      
+      {
+        
+        "type": "crud",
+        "title": "",
+        "data": {
+          "rows" : [
+            {
+              "id": 1,
+              "name": "profile_grade",
+              "kafka": "event:profile:grade"
+            },
+            {
+              "id": 2,
+              "name": "user_id_int",
+              "kafka": "event:user_id_int"
+            },
+            {
+              "id": 3,
+              "name": "event_time",
+              "kafka": "event:event_time"
+            },
+            {
+              "id": 4,
+              "name": "device_area",
+              "kafka": "event:event_context:device:area"
+            },
+            {
+              "id": 5,
+              "name": "device_ip",
+              "kafka": "event:event_context:device:ip"
+            },
+            {
+              "id": 6,
+              "name": "product_id",
+              "kafka": "event:event_context:product:id"
+            },
+            {
+              "id": 7,
+              "name": "product_price",
+              "kafka": "event:event_context:product:price"
+            },
+            {
+              "id": 8,
+              "name": "device_city",
+              "kafka": "event:event_context:device:city"
+            },
+            {
+              "id": 9,
+              "name": "event_type",
+              "kafka": "event:event_type"
+            },
+            {
+              "id": 10,
+              "name": "event_name",
+              "kafka": "event:event_name"
+            },
+            {
+              "id": 11,
+              "name": "product_category",
+              "kafka": "event:event_context:product:category"
+            }
+          ]
+        },
+        "source": "$rows",
+        "columnsTogglable": false,
+        "rowClassNameExpr": "<%= data.id == 1 ? 'bg-green-100' : '' %>",
+
+        "columns": [
+          {
+            "name": "id",
+            "label": "序号"
+          },
+          {
+            "name": "name",
+            "label": "字段名称"
+          },
+          {
+            "name": "kafka",
+            "label": "kafka字段映射"
+          }
+        ]
+      }
+    ]
+  }
